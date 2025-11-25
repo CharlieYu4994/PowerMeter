@@ -1,0 +1,41 @@
+name: KiCad DRC Automation
+
+on: 
+  workflow_dispatch:
+  push:
+    paths:
+      - '**/*.kicad_pcb'
+
+jobs:
+  run-kicad-drc:
+    name: Run KiCad DRC
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0
+      options: --user root
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Run KiCad CLI DRC
+      run: |
+        if ! find . -name "*.kicad_pcb" -print0 | xargs -0 -I {} bash -c '
+          kicad-cli pcb drc --severity-error --exit-code-violations {}
+
+          if [ "$?" -ne 0 ]; then
+            exit 1
+          fi
+        ' -- {}; then
+          echo "One or more KiCad PCB files have DRC violations. Failing job."
+          exit 1
+        fi
+  
+    - name: Upload Artifacts
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: errors
+        path: ./*.rpt

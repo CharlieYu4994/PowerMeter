@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrozenViews SchemaVersion="1">
+  <Views Count="1">
+    <Camera settings="  OrthographicCamera {   viewportMapping ADJUST_CAMERA   position -7.0685596 -2.6979771 -1.3240185   orientation -0.18705346 -0.45158699 -0.87239909  3.8351099   nearDistance -35.724617   farDistance 26.402601   aspectRatio 1   focalDistance 34.258175   height 46.855698  } "/>
+  </Views>
+</FrozenViews>

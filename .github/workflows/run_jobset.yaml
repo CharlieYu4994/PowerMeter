@@ -1,0 +1,39 @@
+name: KiCad Jobset Automation
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  run-kicad-jobset:
+    name: Run KiCad Jobset
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0-full
+      options: --user root
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Run KiCad CLI Jobset
+      run: |
+        mkdir output
+        find . -name "*.kicad_pro" -exec \
+          kicad-cli jobset run -f ./actions.kicad_jobset {} \;
+
+    - name: Compress Output Folders
+      run: |
+        cd output
+        find . -name "*.pdf" -execdir \
+          mv {} schematics.pdf \;
+        find * -maxdepth 0 -type d | while read dir; do
+          zip -qr "${dir}.zip" "$dir"
+        done
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: kicad-zips
+        path: output/*.zip
