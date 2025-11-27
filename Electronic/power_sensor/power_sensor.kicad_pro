@@ -58,16 +58,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "copper_edge_clearance|127840000|107800000|89a6f8ec-b237-4608-b956-fe88a4fed832|72a6e4a7-24eb-4ae3-be89-3d71847b93d3",
-          "dalicated"
-        ],
-        [
-          "copper_edge_clearance|127840000|127820000|89a6f8ec-b237-4608-b956-fe88a4fed832|72c031ae-9adf-4543-8d52-252f21367327",
-          "dalicated"
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
